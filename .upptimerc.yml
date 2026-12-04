@@ -22,8 +22,6 @@ status-website:
   navbar:
     - title: Status
       href: /
-    - title: movementbyana.hr
-      href: https://movementbyana.hr
   # logo/name in the navbar link to the status root by default; point them to the main site
   js: "new MutationObserver(function(){var a=document.querySelector('nav a.logo');if(a&&a.href!=='https://movementbyana.hr/')a.href='https://movementbyana.hr/'}).observe(document.documentElement,{childList:true,subtree:true})"
 
