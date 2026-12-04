@@ -15,15 +15,17 @@ status-website:
   # baseUrl: /movementbyana.hr-status
   favicon: https://movementbyana.hr/favicon.ico
   logoUrl: https://movementbyana.hr/images/logo.svg
-  themeUrl: https://status.movementbyana.hr/mptheme2.css
+  themeUrl: https://status.movementbyana.hr/style.180059fe48.css
   name: movementbyana.hr
   introTitle: "**Status** za movementbyana.hr stranicu."
   introMessage: Ovaj status monitor prikazuje podatke u **stvarnom vremenu**
-  # navbar:
-  #   - title: Status
-  #     href: /
-  #   - title: GitHub
-  #     href: https://github.com/$OWNER/$REPO
+  navbar:
+    - title: Status
+      href: /
+    - title: movementbyana.hr
+      href: https://movementbyana.hr
+  # logo/name in the navbar link to the status root by default; point them to the main site
+  js: "new MutationObserver(function(){var a=document.querySelector('nav a.logo');if(a&&a.href!=='https://movementbyana.hr/')a.href='https://movementbyana.hr/'}).observe(document.documentElement,{childList:true,subtree:true})"
 
 skipDescriptionUpdate: true
 skipPoweredByReadme: true
