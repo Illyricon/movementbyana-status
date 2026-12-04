@@ -1,7 +1,118 @@
+/* movementbyana status — theme aligned with homepage redesign v2 (PR#11) */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap");
+
 :root {
-  --body-background-color: #d2d2d2 radial-gradient(circle, #fff 0%, #d2d2d2 90%);
-  --body-text-color: #222;
-  --card-background-color: #fff8;
-  --card-border-color: #9241b5;
-  --nav-background-color: #0002;
+  --rd-bg: #14101a;
+  --rd-panel: #1c1724;
+  --rd-ink: #f4f2f6;
+  --rd-muted: #b9b1c4;
+  --rd-accent: #6b2680;
+  --rd-accent-bright: #9e3bbb;
+  --rd-accent-soft: #c98fe0;
+  --rd-line: rgba(255, 255, 255, 0.14);
+
+  --body-background-color: var(--rd-bg);
+  --body-text-color: var(--rd-ink);
+  --card-background-color: var(--rd-panel);
+  --card-border-color: var(--rd-line);
+  --nav-background-color: rgba(20, 16, 26, 0.85);
+  --nav-border-bottom-color: var(--rd-line);
+  --nav-current-border-bottom-color: var(--rd-accent-bright);
+  --up-border-left-color: #4fd1a5;
+  --up-color-color: var(--rd-ink);
+  --down-border-left-color: #ff6b6b;
+  --down-color-color: var(--rd-ink);
+  --down-background-color: rgba(255, 107, 107, 0.12);
+  --degraded-border-left-color: #f5b84a;
+  --degraded-color-color: var(--rd-ink);
+  --tag-color: #14101a;
+  --tag-up-background-color: #4fd1a5;
+  --tag-down-background-color: #ff6b6b;
+  --tag-degraded-background-color: #f5b84a;
+  --graph-opacity: 0.95;
+  --graph-filter: hue-rotate(40deg) saturate(1.2);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --rd-bg: #f4f2f6;
+    --rd-panel: #fff;
+    --rd-ink: #14101a;
+    --rd-muted: #5c5560;
+    --rd-line: #e1dbe6;
+    --nav-background-color: rgba(244, 242, 246, 0.9);
+    --up-border-left-color: #1f9d76;
+    --graph-filter: hue-rotate(40deg);
+  }
+}
+
+body {
+  font-family: "Work Sans", system-ui, sans-serif !important;
+  background: var(--rd-bg) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings in the homepage serif */
+h1, h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.05; margin-top: 1.5rem; }
+h1 strong { color: var(--rd-accent-soft); font-weight: 400; font-style: italic; }
+h2 { font-size: 32px; }
+header .lead, header p { color: var(--rd-muted); }
+
+/* Nav */
+nav {
+  backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 5;
+}
+nav .logo { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+nav .logo div {
+  font-size: 12px !important; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+/* Logo is dark artwork: lift it on the dark theme */
+nav .logo img { filter: brightness(0) invert(1); }
+@media (prefers-color-scheme: light) { nav .logo img { filter: none; } }
+
+/* Cards */
+article {
+  border-radius: 6px !important;
+  border: 1px solid var(--rd-line) !important;
+  border-left-width: 3px !important;
+  padding: 1.25rem 1.5rem !important;
+  box-shadow: none;
+}
+article h4 { font-family: "Work Sans", sans-serif; font-size: 15px; }
+article .data { color: var(--rd-accent-soft); font-weight: 600; }
+@media (prefers-color-scheme: light) { article .data { color: var(--rd-accent); } }
+article.up:first-of-type { background: color-mix(in srgb, #4fd1a5 10%, var(--rd-panel)); }
+article.link { transition: border-color .25s ease, transform .25s ease; }
+article.link:hover { border-color: var(--rd-accent-bright) !important; transform: translateY(-2px); }
+
+/* Period switcher: pill buttons like homepage chips */
+form.f label {
+  border-radius: 3px !important; padding: 6px 12px !important;
+  font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--rd-muted); cursor: pointer;
+}
+form.f input:checked + label {
+  background: var(--rd-accent) !important; color: #fff !important; border-color: var(--rd-accent) !important;
+}
+
+/* Buttons / tags */
+.tag { border-radius: 3px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+a.error-button, .submit-button {
+  background: var(--rd-accent) !important; color: #fff !important; border: 0 !important;
+  border-radius: 3px; padding: 14px 28px; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; font-weight: 600;
+}
+
+footer { color: var(--rd-muted); }
+footer a { color: var(--rd-accent-soft); }
+
+/* Response-time graph is the card background: keep it off the text */
+article.graph { background-size: 55% 100% !important; background-repeat: no-repeat !important; background-position: right center !important; }
+@media (max-width: 520px) {
+  article.graph { background-size: 100% 45% !important; background-position: bottom !important; padding-bottom: 5rem !important; }
 }
